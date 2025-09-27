@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crude Analyzer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e6eef6;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { text-align: center; }
+    .card {
+      max-width: 600px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    label { display: block; margin-top: 12px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: rgba(255,255,255,0.1);
+      color: #f1f5f9;
+    }
+    button {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 0;
+      background: #06b6d4;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { box-shadow: 0 0 10px #06b6d4; }
+    .result { margin-top: 20px; }
+    .stat {
+      background: rgba(255,255,255,0.05);
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Crude Analyzer</h1>
+  <div class="card">
+    <label>Density (kg/m³)</label>
+    <input id="density" type="number" value="850">
+
+    <button onclick="analyze()">Analyze</button>
+
+    <div class="result" id="results"></div>
+  </div>
+
+  <script>
+    function analyze() {
+      const rho = parseFloat(document.getElementById("density").value);
+
+      if (!rho || rho <= 0) {
+        alert("Please enter a valid density");
+        return;
+      }
+
+      // Calculations
+      const sg = rho / 999.016;
+      const api = (141.5 / sg) - 131.5;
+
+      let classif = "Unknown";
+      if (api > 31.1) classif = "Light crude";
+      else if (api > 22.3) classif = "Medium crude";
+      else if (api > 10) classif = "Heavy crude";
+      else classif = "Extra-heavy crude";
+
+      // Results show
+      const results = document.getElementById("results");
+      results.innerHTML = `
+        <div class="stat"><b>API Gravity:</b> ${api.toFixed(2)} °API</div>
+        <div class="stat"><b>Specific Gravity:</b> ${sg.toFixed(4)}</div>
+        <div class="stat"><b>Classification:</b> ${classif}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
